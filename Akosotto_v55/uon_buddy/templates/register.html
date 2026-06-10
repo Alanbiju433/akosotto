@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="csrf-token" content="{{ csrf_token }}" id="csrf-meta"/>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Create Account — Akosotto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#080d14;color:#e2e8f0;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;position:relative;overflow-x:hidden;
+}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+.orb1{width:520px;height:520px;background:rgba(241,143,1,.08);top:-100px;left:-80px;animation:f1 9s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:rgba(99,102,241,.07);bottom:-60px;right:-60px;animation:f2 11s ease-in-out infinite;}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-22px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,28px)}}
+.card{
+  position:relative;z-index:1;width:100%;max-width:460px;
+  background:rgba(13,19,32,.88);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border:1px solid rgba(255,255,255,.08);border-radius:26px;
+  padding:44px 40px 36px;
+  box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03),
+             inset 0 1px 0 rgba(255,255,255,.06);
+  animation:up .5s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+/* Logo */
+.logo{display:flex;align-items:center;gap:13px;justify-content:center;margin-bottom:10px}
+.logo-mark{
+  width:48px;height:48px;flex-shrink:0;
+  background:linear-gradient(145deg,#f18f01,#c97000);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(241,143,1,.38),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.logo-text h1{font-size:1.25rem;font-weight:800;letter-spacing:-.025em;color:#f0f4f8}
+.logo-text p{font-size:.71rem;color:#475569;margin-top:2px}
+.heading{text-align:center;margin-bottom:28px}
+.heading h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.heading p{font-size:.82rem;color:#475569}
+/* Two-col grid */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Fields */
+.field{margin-bottom:15px}
+label.lbl{
+  display:block;font-size:.72rem;font-weight:600;color:#94a3b8;
+  margin-bottom:6px;letter-spacing:.025em;text-transform:uppercase;
+}
+.optional{font-size:.68rem;color:#334155;font-weight:400;text-transform:none;letter-spacing:0}
+input.inp, select.inp{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);border-radius:12px;
+  color:#e8edf5;padding:12px 16px;font-size:.9rem;
+  outline:none;font-family:inherit;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input.inp:focus, select.inp:focus{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(241,143,1,.45);box-shadow:0 0 0 3px rgba(241,143,1,.09);
+}
+select.inp option{background:#0d1320;color:#e8edf5}
+.inp-wrap{position:relative}
+input.inp.has-icon{padding-right:44px}
+.eye-btn{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:#475569;font-size:.85rem;
+  padding:4px;transition:color .15s;line-height:1;
+}
+.eye-btn:hover{color:#94a3b8}
+input.inp.invalid{border-color:rgba(231,76,60,.5);box-shadow:0 0 0 3px rgba(231,76,60,.07)}
+.field-err{font-size:.71rem;color:#f87171;margin-top:4px;display:none}
+.pw-hint{font-size:.7rem;color:#334155;margin-top:4px}
+/* Privacy / consent */
+.privacy{
+  background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.18);
+  border-radius:11px;padding:11px 14px;font-size:.78rem;color:#86efac;
+  margin-bottom:14px;line-height:1.55;
+}
+.consent{
+  display:flex;align-items:flex-start;gap:11px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:11px;padding:12px 14px;margin-bottom:4px;cursor:pointer;
+  transition:background .2s;
+}
+.consent:hover{background:rgba(241,143,1,.05)}
+.consent input[type=checkbox]{
+  width:18px;height:18px;flex-shrink:0;margin-top:1px;
+  accent-color:#f18f01;cursor:pointer;
+}
+.consent span{font-size:.77rem;color:#94a3b8;line-height:1.5}
+/* Button */
+.btn{
+  width:100%;padding:13px;border-radius:13px;
+  font-size:.93rem;font-weight:700;font-family:inherit;
+  cursor:pointer;border:none;margin-top:16px;
+  background:linear-gradient(135deg,#f18f01 0%,#d47e00 100%);color:#fff;
+  box-shadow:0 8px 26px rgba(241,143,1,.3),inset 0 1px 0 rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .2s,transform .15s;
+}
+.btn:hover:not(:disabled){opacity:.88;transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+/* Alert */
+.alert{border-radius:11px;padding:11px 14px;font-size:.8rem;margin-top:12px;display:none;line-height:1.55}
+.alert.err{background:rgba(231,76,60,.09);border:1px solid rgba(231,76,60,.22);color:#fca5a5}
+.alert.ok {background:rgba(46,204,113,.07);border:1px solid rgba(46,204,113,.18);color:#86efac}
+/* Divider */
+.div{height:1px;background:rgba(255,255,255,.06);margin:22px 0}
+/* Links */
+.links{text-align:center;font-size:.79rem;color:#334155}
+.links a{color:#f18f01;text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.links p+p{margin-top:7px}
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<div class="card">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+        <rect x="14" y="18" width="36" height="28" rx="7" fill="#fff" opacity=".96"/>
+        <circle cx="24" cy="30" r="5" fill="#f18f01"/>
+        <circle cx="40" cy="30" r="5" fill="#f18f01"/>
+        <circle cx="25.5" cy="28.5" r="2" fill="#fff"/>
+        <circle cx="41.5" cy="28.5" r="2" fill="#fff"/>
+        <rect x="21" y="39" width="22" height="3.5" rx="1.75" fill="#f18f01" opacity=".65"/>
+        <line x1="32" y1="18" x2="32" y2="10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="8" r="3.5" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>Akosotto</h1>
+      <p>AI Study Buddy · University of Northampton</p>
+    </div>
+  </div>
+
+  <div class="heading">
+    <h2>Create Account</h2>
+    <p>Takes 30 seconds — unlocks everything</p>
+  </div>
+
+  <!-- Name + Student ID -->
+  <div class="row2">
+    <div class="field">
+      <label class="lbl" for="name">Full Name</label>
+      <input class="inp" id="name" type="text" placeholder="e.g. Alan Biju" autocomplete="name"/>
+      <div class="field-err" id="name-err">Please enter your full name.</div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="sid">Student ID</label>
+      <input class="inp" id="sid" type="text" placeholder="e.g. 22CS1001" autocomplete="username"/>
+      <div class="field-err" id="sid-err">Please enter your Student ID.</div>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="field">
+    <label class="lbl" for="email">UON Email</label>
+    <input class="inp" id="email" type="email" placeholder="e.g. ab123@northampton.ac.uk" autocomplete="email"/>
+    <div class="field-err" id="email-err">Please enter a valid email address.</div>
+  </div>
+
+  <!-- Course + Year -->
+  <div class="row2">
+    <div class="field">
+      <label class="lbl" for="course">Course <span class="optional">(optional)</span></label>
+      <select class="inp" id="course">
+        <option value="">— select —</option>
+        {% if courses %}
+          {% for c in courses %}
+          <option value="{{ c.id }}">{{ c.code }} — {{ c.name }}</option>
+          {% endfor %}
+        {% else %}
+          <option value="" disabled style="color:#334155">No courses yet</option>
+        {% endif %}
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="year">Year of Study</label>
+      <select class="inp" id="year">
+        <option value="1">Year 1</option>
+        <option value="2">Year 2</option>
+        <option value="3">Year 3</option>
+        <option value="4">Year 4 / PG</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="field">
+    <label class="lbl" for="pw">Password</label>
+    <div class="inp-wrap">
+      <input class="inp has-icon" id="pw" type="password" placeholder="Min 6 characters" autocomplete="new-password"/>
+      <button class="eye-btn" type="button" onclick="togglePw()" tabindex="-1">👁</button>
+    </div>
+    <div class="pw-hint">Minimum 6 characters</div>
+    <div class="field-err" id="pw-err">Password must be at least 6 characters.</div>
+  </div>
+
+  <!-- Privacy -->
+  <div class="privacy">
+    🔒 <strong>Your data stays private.</strong> Only stored for your academic use — never shared outside this app. Delete your account and all data at any time.
+  </div>
+
+  <!-- Email consent -->
+  <label class="consent">
+    <input id="email_consent" type="checkbox" checked/>
+    <span>📧 Send me deadline reminders 4, 2, and 1 day before due dates. Unsubscribe anytime via the email link.</span>
+  </label>
+
+  <div class="alert err" id="msg-err"></div>
+  <div class="alert ok"  id="msg-ok"></div>
+
+  <button class="btn" id="reg-btn" onclick="doRegister()">
+    <span id="btn-text">Create Account →</span>
+  </button>
+
+  <div class="div"></div>
+  <div class="links">
+    <p>Already registered? <a href="/login">Sign in</a></p>
+    <p><a href="/guest">Continue as Guest →</a></p>
+  </div>
+</div>
+
+<script>
+const csrf = document.getElementById('csrf-meta')?.content || '';
+document.addEventListener('keydown', e => { if(e.key==='Enter') doRegister(); });
+
+function togglePw(){
+  const el = document.getElementById('pw');
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function clearErrors(){
+  ['name','sid','email','pw'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){ el.classList.remove('invalid'); }
+    const er = document.getElementById(id+'-err');
+    if(er) er.style.display = 'none';
+  });
+  document.getElementById('msg-err').style.display='none';
+  document.getElementById('msg-ok').style.display='none';
+}
+
+function fieldErr(id, msg){
+  const el = document.getElementById(id); if(el) el.classList.add('invalid');
+  const er = document.getElementById(id+'-err'); if(er){ er.textContent=msg; er.style.display='block'; }
+}
+
+async function doRegister(){
+  const btn  = document.getElementById('reg-btn');
+  const btxt = document.getElementById('btn-text');
+  clearErrors();
+
+  const name         = document.getElementById('name').value.trim();
+  const sid          = document.getElementById('sid').value.trim();
+  const email        = document.getElementById('email').value.trim();
+  const pw           = document.getElementById('pw').value;
+  const course       = document.getElementById('course').value || null;
+  const year         = document.getElementById('year').value;
+  const email_consent = document.getElementById('email_consent').checked;
+
+  let ok = true;
+  if(!name)                          { fieldErr('name','Please enter your full name.'); ok=false; }
+  if(!sid)                           { fieldErr('sid','Please enter your Student ID.'); ok=false; }
+  if(!email)                         { fieldErr('email','Please enter your email.'); ok=false; }
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fieldErr('email','Please enter a valid email.'); ok=false; }
+  if(pw.length===0)                  { fieldErr('pw','Please choose a password.'); ok=false; }
+  else if(pw.length<6)               { fieldErr('pw','Password must be at least 6 characters.'); ok=false; }
+  if(!ok){ document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+  btn.disabled=true; btxt.textContent='Creating account…';
+  try{
+    const r = await fetch('/register',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},
+      body:JSON.stringify({name,student_id:sid,email,password:pw,course_id:course,year,email_consent})
+    });
+    const d = await r.json();
+    if(d.ok){
+      const el=document.getElementById('msg-ok');
+      el.textContent='✅ '+d.message+' Redirecting…';
+      el.style.display='block';
+      btxt.textContent='✅ Done!';
+      setTimeout(()=>window.location='/chat',1400);
+      return;
+    }
+    const el=document.getElementById('msg-err');
+    el.textContent='❌ '+d.message; el.style.display='block';
+  }catch(e){
+    const el=document.getElementById('msg-err');
+    el.textContent='❌ Connection error — make sure the server is running.';
+    el.style.display='block';
+  }
+  btn.disabled=false; btxt.textContent='Create Account →';
+}
+</script>
+</body>
+</html>

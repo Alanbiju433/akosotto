@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Akosotto — Demo Day Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ── PRINT SETUP ───────────────────────────────────────── */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  body { background: #fff !important; }
+  .poster { box-shadow: none !important; }
+  .no-print { display: none !important; }
+}
+
+/* ── BASE ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #e8eaf0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+  min-height: 100vh;
+}
+
+/* ── PRINT BUTTON ──────────────────────────────────────── */
+.print-bar {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.print-btn {
+  background: #f18f01;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: .88rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.print-btn:hover { opacity: .88; }
+.tip {
+  font-size: .75rem;
+  color: #64748b;
+  align-self: center;
+}
+
+/* ── POSTER ────────────────────────────────────────────── */
+.poster {
+  width: 210mm;   /* A4 */
+  min-height: 297mm;
+  background: #fff;
+  padding: 16mm 14mm 12mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.18);
+}
+
+/* Accent bar */
+.accent-bar {
+  height: 7px;
+  background: linear-gradient(90deg, #f18f01, #fbbf24);
+  border-radius: 4px;
+  margin-bottom: 8mm;
+}
+
+/* ── HEADER ────────────────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6mm;
+}
+.logo-block { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 42px; height: 42px;
+  background: #f18f01; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-name {
+  font-size: 1.35rem; font-weight: 900; color: #0f172a; letter-spacing: -.02em;
+}
+.logo-tag { font-size: .65rem; color: #64748b; font-weight: 500; }
+.badge {
+  background: #fff7e6;
+  border: 1.5px solid #f18f01;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: .67rem;
+  font-weight: 800;
+  color: #c97000;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+/* ── HEADLINE ──────────────────────────────────────────── */
+.headline {
+  text-align: center;
+  margin-bottom: 6mm;
+}
+.hl-hook {
+  font-size: 2.1rem; font-weight: 900; color: #0f172a;
+  line-height: 1.1; letter-spacing: -.035em; margin-bottom: 5px;
+}
+.hl-hook span { color: #f18f01; }
+.hl-sub {
+  font-size: .9rem; color: #475569; line-height: 1.6;
+  max-width: 430px; margin: 0 auto;
+}
+
+/* ── STATS STRIP ───────────────────────────────────────── */
+.stats-strip {
+  background: #0f172a;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 6mm;
+  overflow: hidden;
+}
+.stat {
+  padding: 10px 8px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.stat:last-child { border-right: none; }
+.stat-num { font-size: 1.25rem; font-weight: 900; color: #f18f01; }
+.stat-lbl { font-size: .6rem; color: #94a3b8; font-weight: 500; line-height: 1.3; }
+
+/* ── SECTIONS ──────────────────────────────────────────── */
+.section { margin-bottom: 5mm; }
+.section-label {
+  font-size: .62rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #f18f01; margin-bottom: 3mm;
+}
+
+/* ── PROBLEM CARDS ─────────────────────────────────────── */
+.problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.prob-card {
+  background: #fff5f5;
+  border: 1px solid #fde8e8;
+  border-left: 3.5px solid #ef4444;
+  border-radius: 9px;
+  padding: 9px 10px;
+}
+.prob-icon { font-size: 1.1rem; margin-bottom: 4px; }
+.prob-text { font-size: .73rem; color: #374151; line-height: 1.5; font-weight: 500; }
+
+/* ── FEATURE CARDS ─────────────────────────────────────── */
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.feat-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.feat-icon {
+  width: 33px; height: 33px;
+  background: #fff7e6;
+  border: 1.5px solid #f18f01;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.feat-title { font-size: .76rem; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+.feat-desc { font-size: .67rem; color: #64748b; line-height: 1.45; }
+
+/* ── COMPARISON TABLE ──────────────────────────────────── */
+.vs-table { width: 100%; border-collapse: collapse; font-size: .72rem; }
+.vs-table th {
+  background: #0f172a; color: #fff;
+  padding: 7px 10px; text-align: left; font-weight: 700;
+}
+.vs-table th:first-child { border-radius: 7px 0 0 0; }
+.vs-table th:last-child { border-radius: 0 7px 0 0; }
+.vs-table td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; color: #374151; }
+.vs-table tr:last-child td { border-bottom: none; }
+.vs-table tr:nth-child(even) td { background: #f8fafc; }
+.vs-table tr.hl td { background: #fff7e6; font-weight: 700; color: #0f172a; }
+.check { color: #16a34a; font-weight: 700; }
+.cross { color: #dc2626; }
+.partial { color: #d97706; }
+
+/* ── CTA ───────────────────────────────────────────────── */
+.cta-row {
+  display: flex; gap: 14px; align-items: center;
+  background: #fff7e6;
+  border: 2px solid #f18f01;
+  border-radius: 13px;
+  padding: 14px 16px;
+  margin-bottom: 4mm;
+}
+.cta-content { flex: 1; }
+.cta-content h3 { font-size: 1rem; font-weight: 900; color: #0f172a; margin-bottom: 3px; }
+.cta-content p { font-size: .72rem; color: #64748b; line-height: 1.45; margin-bottom: 5px; }
+.cta-url {
+  font-size: .82rem; font-weight: 800; color: #f18f01;
+  letter-spacing: -.01em;
+}
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: .62rem;
+  color: #94a3b8;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 8px;
+  margin-top: auto;
+  line-height: 1.6;
+}
+.footer strong { color: #334155; }
+
+/* ── DECORATIVE CORNER ─────────────────────────────────── */
+.corner-deco {
+  position: absolute; bottom: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(241,143,1,.06);
+  pointer-events: none;
+}
+.corner-deco2 {
+  position: absolute; top: -20px; right: 40px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(241,143,1,.04);
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Print toolbar (hidden on print) -->
+<div class="print-bar no-print">
+  <span class="tip">💡 Open in Chrome → File → Print → set Paper to A4, Background graphics ON</span>
+  <button class="print-btn" onclick="window.print()">🖨️ Print Poster</button>
+</div>
+
+<div class="poster">
+  <div class="corner-deco"></div>
+  <div class="corner-deco2"></div>
+
+  <!-- Accent bar -->
+  <div class="accent-bar"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-block">
+      <div class="logo-icon">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none">
+          <rect x="14" y="18" width="36" height="28" rx="7" fill="#fff" opacity=".96"/>
+          <circle cx="24" cy="30" r="5" fill="#f18f01"/>
+          <circle cx="40" cy="30" r="5" fill="#f18f01"/>
+          <circle cx="25.5" cy="28.5" r="2" fill="#fff"/>
+          <circle cx="41.5" cy="28.5" r="2" fill="#fff"/>
+          <rect x="21" y="39" width="22" height="3.5" rx="1.75" fill="#f18f01" opacity=".7"/>
+          <line x1="32" y1="18" x2="32" y2="10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="8" r="3.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">Akosotto</div>
+        <div class="logo-tag">AI Study Buddy · University of Northampton</div>
+      </div>
+    </div>
+    <div class="badge">🎓 FREE FOR UON STUDENTS</div>
+  </div>
+
+  <!-- Headline -->
+  <div class="headline">
+    <div class="hl-hook">Still searching 5 platforms<br>for <span>one deadline?</span></div>
+    <div class="hl-sub">Akosotto is the AI study companion built specifically for UON — it knows your modules, your deadlines, and your campus. No generic answers. No guessing.</div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">118</div>
+      <div class="stat-lbl">UON courses<br>mapped</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">419</div>
+      <div class="stat-lbl">Modules in<br>database</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-lbl">Chat intents<br>covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24 / 7</div>
+      <div class="stat-lbl">Available<br>always</div>
+    </div>
+  </div>
+
+  <!-- Problem -->
+  <div class="section">
+    <div class="section-label">The problem students face</div>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-icon">📭</div>
+        <div class="prob-text">Deadlines buried across NILE, email, noticeboards &amp; department sites</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">🌙</div>
+        <div class="prob-text">No reliable help at 2am the night before a submission</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">🤖</div>
+        <div class="prob-text">ChatGPT hallucinates UON modules, policies &amp; assessment dates</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <div class="section-label">What Akosotto does for you</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📅</div>
+        <div>
+          <div class="feat-title">Deadline reminders by email</div>
+          <div class="feat-desc">Automatic alerts 14, 7 &amp; 1 day before every assignment — so you never forget.</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📝</div>
+        <div>
+          <div class="feat-title">Module quizzes, XP &amp; Sudden Death mode</div>
+          <div class="feat-desc">Quiz any UON module or enter Sudden Death — one wrong answer ends it. Timer shrinks as your streak grows. Earn XP multipliers up to ×10.</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📄</div>
+        <div>
+          <div class="feat-title">Upload your own lecture notes</div>
+          <div class="feat-desc">Drop in a PDF or slide deck — Akosotto answers questions directly from your content.</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💙</div>
+        <div>
+          <div class="feat-title">Mood-aware wellbeing support</div>
+          <div class="feat-desc">Feeling overwhelmed? Akosotto adapts its tone and points you to the right UON services.</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🕐</div>
+        <div>
+          <div class="feat-title">Personal timetable from NILE</div>
+          <div class="feat-desc">Upload your .ics file — clash detection, semester filtering, and weekly view included.</div>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <div>
+          <div class="feat-title">Grade tracker &amp; degree predictor</div>
+          <div class="feat-desc">Log your marks → see your predicted classification (1st, 2:1, 2:2) in real time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VS comparison -->
+  <div class="section">
+    <div class="section-label">Why not just use ChatGPT or NILE?</div>
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Knows UON modules &amp; deadlines</th>
+          <th>Email reminders</th>
+          <th>Wellbeing support</th>
+          <th>Free, no download</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td>✦ Akosotto</td>
+          <td><span class="check">✓ Full database</span></td>
+          <td><span class="check">✓ Automated</span></td>
+          <td><span class="check">✓ Mood engine</span></td>
+          <td><span class="check">✓ Always free</span></td>
+        </tr>
+        <tr>
+          <td>ChatGPT</td>
+          <td><span class="cross">✗ Hallucinates UON info</span></td>
+          <td><span class="cross">✗ No</span></td>
+          <td><span class="partial">~ Basic only</span></td>
+          <td><span class="partial">~ Freemium</span></td>
+        </tr>
+        <tr>
+          <td>NILE</td>
+          <td><span class="partial">~ Partial (no AI)</span></td>
+          <td><span class="partial">~ Limited</span></td>
+          <td><span class="cross">✗ No</span></td>
+          <td><span class="check">✓ Yes</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-row">
+    <div class="cta-content">
+      <h3>Try Akosotto right now — it's completely free</h3>
+      <p>No app download, no credit card — just sign up and start.</p>
+      <div class="cta-url">→ your-akosotto-url.onrender.com</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>Built by UON students, for UON students</strong><br>
+    CSY2088 Group Project &nbsp;·&nbsp; Alan Biju &nbsp;·&nbsp; Jamshad Ali Thanduparakkal Karappurath &nbsp;·&nbsp; Mohammed Badru Zhaman &nbsp;·&nbsp; Muhammad Huzaifa Shafique &nbsp;·&nbsp; 2025–26
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//University of Northampton//MyTimetable//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ART1051 Traditions of Fine Art Practice — Bodies 2024/25
+X-WR-TIMEZONE:Europe/London
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 7 (w/c 04 Nov 2024) — Reading Week + ART1051 Assessment Prep
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241104T100000
+DTEND:20241104T160000
+SUMMARY:ART1051 — Assessment Prep + 3D Workshop Catch-Up
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReading Week / Assessment Prep\nOptional catch-up session in 3D Workshop\nStaff: RHa
+LOCATION:3D Workshop
+UID:ART1051-W7-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241105T100000
+DTEND:20241105T160000
+SUMMARY:ART1051 — Assessment Prep + Printmaking Catch-Up
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReading Week / Assessment Prep\nOptional catch-up: Mini-Processes in Printmaking\nStaff: JC
+LOCATION:Printmaking Studio
+UID:ART1051-W7-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241108T100000
+DTEND:20241108T160000
+SUMMARY:ART1051 — Assessment Prep + Gift Artwork Installation
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReading Week / Assessment Prep\nGift artwork installation\nStaff: RHa
+LOCATION:Studio / Exhibition Space
+UID:ART1051-W7-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 8 (w/c 11 Nov 2024) — Formative Assessment + Bodies Brief
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241111T090000
+DTEND:20241111T160000
+SUMMARY:ART1051 — Formative Assessment (Gift Studio)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nFORMATIVE ASSESSMENT (GIFT STUDIO) - am\nStaff: RH/MK
+LOCATION:Gift Studio
+UID:ART1051-W8-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241112T090000
+DTEND:20241112T160000
+SUMMARY:ART1051 — Formative Assessment (Gift Studio) am/pm
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nFORMATIVE ASSESSMENT (GIFT STUDIO) am/pm\nStaff: RH/MK
+LOCATION:Gift Studio
+UID:ART1051-W8-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241113T100000
+DTEND:20241113T120000
+SUMMARY:ART1051 — Gift Artwork Rehang
+DESCRIPTION:Gift artwork rehang 10am-12noon (corridor spaces)\nStaff: RHa
+LOCATION:Corridor Spaces
+UID:ART1051-W8-WED@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241114T100000
+DTEND:20241114T160000
+SUMMARY:ART1051 — Bodies Brief Introduction + Exquisite Corpse Workshop
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nYear Group Meeting + Mid-Module Review 10am\nBrief Introduction: Bodies\nWorkshop: Exquisite Corpse (2D)\nStaff: RH/PD
+LOCATION:Studio / Lecture Room
+UID:ART1051-W8-THU@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241115T100000
+DTEND:20241115T160000
+SUMMARY:ART1051 — Lecture: The Body in Contemporary Art
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture/Workshop: The Body in Contemporary Art\nSmall Group Tutorials: Exquisite Corpse (2D) progress\nStaff: RH
+LOCATION:Lecture Room / Studio
+UID:ART1051-W8-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 9 (w/c 18 Nov 2024) — Workshops + Formative Feedback
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241118T100000
+DTEND:20241118T130000
+SUMMARY:ART1051 — Small Group Tutorials: Exquisite Corpse Progress
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nSmall Group Tutorials: Exquisite Corpse (2D) progress\nStaff: PD
+LOCATION:Studio
+UID:ART1051-W9-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241119T100000
+DTEND:20241119T160000
+SUMMARY:ART1051 — Workshop: Lens & Body (Grp B) / Screen Prep (Grp A)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nWorkshop: Lens and The Body Project (Group B) — Staff: JD\nWorkshop: Exquisite Corpse Screen Prep (Group A) — Staff: JCo
+LOCATION:Studio / Darkroom
+UID:ART1051-W9-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241121T100000
+DTEND:20241121T160000
+SUMMARY:ART1051 — Lecture: The Assembled Body + Wearable 3D Workshop
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture/Workshop: The Assembled Body\nWorkshop: Exquisite Corpse (Wearable 3D)\nStaff: RH
+LOCATION:Lecture Room / Studio
+UID:ART1051-W9-THU@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241122T100000
+DTEND:20241122T160000
+SUMMARY:ART1051 — Formative Feedback 1:1 (Studio + Theory)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nFormative Feedback (studio): 1:1 appointments — Staff: RH\nFormative Feedback (theory): 1:1 appointments — Staff: AI\nMid-Module Student Feedback
+LOCATION:Studio
+UID:ART1051-W9-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 10 (w/c 25 Nov 2024) — Personal Tutors + Feminist Body Lecture
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241125T100000
+DTEND:20241125T160000
+SUMMARY:ART1051 — Personal Tutor Meetings (am) + General Tutorial Support
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nPersonal Tutor Meetings: 1:1 appointments (am) — Staff: MK\nGeneral Tutorial Support — Staff: RH
+LOCATION:Studio
+UID:ART1051-W10-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241126T100000
+DTEND:20241126T160000
+SUMMARY:ART1051 — Individual Tutorials (Grp B) / Screen Print Workshop (Grp A)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nIndividual Tutorials (Group B) — Staff: JD\nWorkshop: Exquisite Corpse Screen Print (Group A) — Staff: JCo
+LOCATION:Studio / Print Room
+UID:ART1051-W10-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241128T100000
+DTEND:20241128T160000
+SUMMARY:ART1051 — Lecture: Feminism & The Body
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture: Feminism and The Body\nGeneral Tutorial Support\nStaff: PD
+LOCATION:Lecture Room / Studio
+UID:ART1051-W10-THU@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241129T100000
+DTEND:20241129T130000
+SUMMARY:ART1051 — Lecture/Workshop: Art as Identity
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture/Workshop: Art as Identity (am)\nStaff: AI
+LOCATION:Lecture Room
+UID:ART1051-W10-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 11 (w/c 02 Dec 2024) — Portfolio Design + Non-Humanism
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241202T090000
+DTEND:20241202T160000
+SUMMARY:ART1051 — Personal Tutor Meetings + Portfolio Design Workshop
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nPersonal Tutor Meetings: 1:1 appointments (am) — Staff: RH\nWorkshop: Intro to Portfolio Design – PowerPoint (pm)
+LOCATION:Studio / Computer Room
+UID:ART1051-W11-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241203T100000
+DTEND:20241203T160000
+SUMMARY:ART1051 — Workshop: Lens & Body (Grp A) / Screen Prep (Grp B)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nWorkshop: Lens and The Body Project (Group A) — Staff: JD\nWorkshop: Exquisite Corpse Screen Prep (Group B) — Staff: JCo
+LOCATION:Studio / Darkroom
+UID:ART1051-W11-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241205T100000
+DTEND:20241205T160000
+SUMMARY:ART1051 — Lecture: The Body & Non-Humanism
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture and Workshop: The Body and Non-Humanism\nStaff: IN
+LOCATION:Lecture Room
+UID:ART1051-W11-THU@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241206T130000
+DTEND:20241206T160000
+SUMMARY:ART1051 — Lecture/Workshop: Revisiting Concepts & Techniques (pm)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nLecture/Workshop: Revisiting Concepts, Techniques and Works from the Course (pm)\nStaff: AI
+LOCATION:Lecture Room
+UID:ART1051-W11-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 12 (w/c 09 Dec 2024) — Final Workshops + Theory Blog Review
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20241209T090000
+DTEND:20241209T160000
+SUMMARY:ART1051 — Personal Tutor Meetings + Photoshoot Workshop
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nPersonal Tutor Meetings: 1:1 appointments (am) — Staff: MK\nGeneral Support — Staff: PD\nWorkshop: Photoshoot - 3D Exquisite Corpse (pm) — Staff: SGo
+LOCATION:Studio / Photography Suite
+UID:ART1051-W12-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241210T100000
+DTEND:20241210T160000
+SUMMARY:ART1051 — Individual Tutorials (Grp A) / Screenprint (Grp B)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nIndividual Tutorials (Group A) — Staff: JD\nWorkshop: Exquisite Corpse Screenprint (Group B) — Staff: JCo
+LOCATION:Studio / Print Room
+UID:ART1051-W12-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20241213T100000
+DTEND:20241213T130000
+SUMMARY:ART1051 — Tutorials: Final Review of Theory Blog Drafts
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nTutorials: final review of theory blog drafts\nStaff: AI
+LOCATION:Studio
+UID:ART1051-W12-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WINTER RECESS: 16 Dec 2024 – 5 Jan 2025
+;; ─────────────────────────────────────────────────────────────
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 16 / SEM1 WK13 (w/c 06 Jan 2025) — Digital Portfolio Review
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20250106T100000
+DTEND:20250106T160000
+SUMMARY:ART1051 — Digital Portfolio Review 1:1 (Mon)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReview: Digital Portfolio - 1:1 appointments\nStaff: RH
+LOCATION:Studio
+UID:ART1051-W16-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250107T100000
+DTEND:20250107T160000
+SUMMARY:ART1051 — Digital Portfolio Review 1:1 (Tue)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReview: Digital Portfolio - 1:1 appointments\nStaff: RH
+LOCATION:Studio
+UID:ART1051-W16-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250109T100000
+DTEND:20250109T160000
+SUMMARY:ART1051 — Self-Assessment Statements (Small Groups)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nReview: Self-Assessment statements (small groups)\nStaff: PD
+LOCATION:Studio
+UID:ART1051-W16-THU@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250110T100000
+DTEND:20250110T160000
+SUMMARY:ART1051 — Exhibition Workshop: Bodies Artwork Curation & Installation
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nExhibition Workshop: Bodies artwork curation/installation\nStaff: JS
+LOCATION:Exhibition Space
+UID:ART1051-W16-FRI@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 17 / EXAM PERIOD 1 (w/c 13 Jan 2025) — Summative Assessment
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20250113T090000
+DTEND:20250113T160000
+SUMMARY:ART1051 — SUMMATIVE ASSESSMENT: Studio (Monday)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nSUMMATIVE ASSESSMENT (STUDIO)\nStaff: MK/RH
+LOCATION:Gift Studio / Exhibition Space
+UID:ART1051-W17-MON@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250114T090000
+DTEND:20250114T160000
+SUMMARY:ART1051 — SUMMATIVE ASSESSMENT: Studio (Tuesday)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nSUMMATIVE ASSESSMENT (STUDIO)\nStaff: MK/RH
+LOCATION:Gift Studio / Exhibition Space
+UID:ART1051-W17-TUE@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250115T100000
+DTEND:20250115T120000
+SUMMARY:ART1051 — Remove/Rehang Bodies Artwork
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nRemove/rehang Bodies artwork\nStaff: RHa
+LOCATION:Exhibition Space
+UID:ART1051-W17-WED@nile.northampton.ac.uk
+END:VEVENT
+
+BEGIN:VEVENT
+DTSTART:20250116T235900
+DTEND:20250116T235900
+SUMMARY:ART1051 — ⚠️ DEADLINE: Digital Portfolio (11:59pm via NILE)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nSUMMATIVE ASSESSMENT: Digital Portfolio\nSubmit via NILE by 11:59pm\n35% of module grade
+LOCATION:NILE (online submission)
+UID:ART1051-W17-DEADLINE-PORTFOLIO@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; WEEK 18 / EXAM PERIOD 2 (w/c 20 Jan 2025)
+;; ─────────────────────────────────────────────────────────────
+
+BEGIN:VEVENT
+DTSTART:20250122T235900
+DTEND:20250122T235900
+SUMMARY:ART1051 — ⚠️ DEADLINE: Theory Blogs (11:59pm via NILE)
+DESCRIPTION:ART1051 Traditions of Fine Art Practice\nSUMMATIVE ASSESSMENT: Theory Blogs\nSubmit via NILE by 11:59pm\n25% of module grade
+LOCATION:NILE (online submission)
+UID:ART1051-W18-DEADLINE-BLOGS@nile.northampton.ac.uk
+END:VEVENT
+
+END:VCALENDAR

@@ -1,0 +1,33 @@
+{
+  "name": "Akosotto — UON Study Buddy",
+  "short_name": "Akosotto",
+  "description": "Your AI study companion for the University of Northampton",
+  "start_url": "/chat",
+  "display": "standalone",
+  "background_color": "#0e1117",
+  "theme_color": "#f18f01",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23f18f01'/><text y='130' x='96' text-anchor='middle' font-size='110'>🤖</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23f18f01'/><text y='360' x='256' text-anchor='middle' font-size='300'>🤖</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Chat",
+      "url": "/chat",
+      "description": "Open the Akosotto chat"
+    }
+  ]
+}

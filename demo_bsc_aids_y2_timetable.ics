@@ -1,0 +1,367 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//University of Northampton//MyTimetable//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BSc AI & Data Science Year 2 — 2025/26
+X-WR-TIMEZONE:Europe/London
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:STANDARD
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10
+TZNAME:GMT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3
+TZNAME:BST
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+END:DAYLIGHT
+END:VTIMEZONE
+
+;; ─────────────────────────────────────────────────────────────
+;; SEMESTER 1 — Autumn 2025
+;; ─────────────────────────────────────────────────────────────
+
+;; CSY2082 Introduction to Artificial Intelligence
+;; Monday 09:30–13:30 | LH311 | Staff: MU Mu
+;; Weeks 5-10: 29 Sep – 3 Nov 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20250929T093000
+DTEND;TZID=Europe/London:20250929T133000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2082 Introduction to Artificial Intelligence
+DESCRIPTION:CSY2082 Introduction to Artificial Intelligence\nStaff: MU Mu\nGroup: CSY2082P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2082P-S1A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2082 Week 12-16: 17 Nov – 15 Dec 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20251117T093000
+DTEND;TZID=Europe/London:20251117T133000
+RRULE:FREQ=WEEKLY;COUNT=5
+SUMMARY:CSY2082 Introduction to Artificial Intelligence
+DESCRIPTION:CSY2082 Introduction to Artificial Intelligence\nStaff: MU Mu\nGroup: CSY2082P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2082P-S1B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2082 Week 20: 12 Jan 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260112T093000
+DTEND;TZID=Europe/London:20260112T133000
+SUMMARY:CSY2082 Introduction to Artificial Intelligence
+DESCRIPTION:CSY2082 Introduction to Artificial Intelligence\nStaff: MU Mu\nGroup: CSY2082P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2082P-S1C@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2089 Web Programming (online lecture)
+;; Monday 14:00–16:00 | Online | Staff: BUTLER Tom
+;; Weeks 5-16: 29 Sep – 15 Dec 2025 (continuous)
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20250929T140000
+DTEND;TZID=Europe/London:20250929T160000
+RRULE:FREQ=WEEKLY;COUNT=12
+SUMMARY:CSY2089 Web Programming
+DESCRIPTION:CSY2089 Web Programming\nStaff: BUTLER Tom\nGroup: CSY2089V\nLocation: Online
+LOCATION:Online
+UID:CSY2089V-S1A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2089V Week 20: 12 Jan 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260112T140000
+DTEND;TZID=Europe/London:20260112T160000
+SUMMARY:CSY2089 Web Programming
+DESCRIPTION:CSY2089 Web Programming\nStaff: BUTLER Tom\nGroup: CSY2089V\nLocation: Online
+LOCATION:Online
+UID:CSY2089V-S1B@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2080 Relational Databases (online lecture)
+;; Monday 16:00–17:00 | Online | Staff: MORRELL Mandy
+;; Weeks 5-10: 29 Sep – 3 Nov 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20250929T160000
+DTEND;TZID=Europe/London:20250929T170000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2080 Relational Databases
+DESCRIPTION:CSY2080 Relational Databases\nStaff: MORRELL Mandy\nGroup: CSY2080V\nLocation: Online
+LOCATION:Online
+UID:CSY2080V-S1A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2080V Weeks 12-16: 17 Nov – 15 Dec 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20251117T160000
+DTEND;TZID=Europe/London:20251117T170000
+RRULE:FREQ=WEEKLY;COUNT=5
+SUMMARY:CSY2080 Relational Databases
+DESCRIPTION:CSY2080 Relational Databases\nStaff: MORRELL Mandy\nGroup: CSY2080V\nLocation: Online
+LOCATION:Online
+UID:CSY2080V-S1B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2080V Week 20: 12 Jan 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260112T160000
+DTEND;TZID=Europe/London:20260112T170000
+SUMMARY:CSY2080 Relational Databases
+DESCRIPTION:CSY2080 Relational Databases\nStaff: MORRELL Mandy\nGroup: CSY2080V\nLocation: Online
+LOCATION:Online
+UID:CSY2080V-S1C@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2080 Relational Databases (practical)
+;; Thursday 11:00–14:00 | LH316 | Staff: MORRELL Mandy
+;; Weeks 5-16: 2 Oct – 18 Dec 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20251002T110000
+DTEND;TZID=Europe/London:20251002T140000
+RRULE:FREQ=WEEKLY;COUNT=12
+SUMMARY:CSY2080 Relational Databases (Practical)
+DESCRIPTION:CSY2080 Relational Databases\nStaff: MORRELL Mandy\nGroup: CSY2080P Grp2\nLocation: LH316
+LOCATION:LH316
+UID:CSY2080P-S1A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2080P Week 20: 15 Jan 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260115T110000
+DTEND;TZID=Europe/London:20260115T140000
+SUMMARY:CSY2080 Relational Databases (Practical)
+DESCRIPTION:CSY2080 Relational Databases\nStaff: MORRELL Mandy\nGroup: CSY2080P Grp2\nLocation: LH316
+LOCATION:LH316
+UID:CSY2080P-S1B@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2089 Web Programming (practical)
+;; Thursday 16:00–18:00 | LH401 | Staff: BUTLER Tom
+;; Weeks 5-16: 2 Oct – 18 Dec 2025
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20251002T160000
+DTEND;TZID=Europe/London:20251002T180000
+RRULE:FREQ=WEEKLY;COUNT=12
+SUMMARY:CSY2089 Web Programming (Practical)
+DESCRIPTION:CSY2089 Web Programming\nStaff: BUTLER Tom\nGroup: CSY2089P Grp5\nLocation: LH401
+LOCATION:LH401
+UID:CSY2089P-S1A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2089P Week 20: 15 Jan 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260115T160000
+DTEND;TZID=Europe/London:20260115T180000
+SUMMARY:CSY2089 Web Programming (Practical)
+DESCRIPTION:CSY2089 Web Programming\nStaff: BUTLER Tom\nGroup: CSY2089P Grp5\nLocation: LH401
+LOCATION:LH401
+UID:CSY2089P-S1B@nile.northampton.ac.uk
+END:VEVENT
+
+;; ─────────────────────────────────────────────────────────────
+;; SEMESTER 2 — Spring 2026
+;; ─────────────────────────────────────────────────────────────
+
+;; CSY2081 Cloud Computing and Big Data
+;; Monday 09:00–13:00 | LH311 | Staff: OYEDEJI Oluseyi
+;; Weeks 23-28: 2 Feb – 9 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260202T090000
+DTEND;TZID=Europe/London:20260202T130000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2081 Cloud Computing and Big Data
+DESCRIPTION:CSY2081 Cloud Computing and Big Data\nStaff: OYEDEJI Oluseyi\nGroup: CSY2081P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2081P-S2A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2081 Week 30: 23 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260323T090000
+DTEND;TZID=Europe/London:20260323T130000
+SUMMARY:CSY2081 Cloud Computing and Big Data
+DESCRIPTION:CSY2081 Cloud Computing and Big Data\nStaff: OYEDEJI Oluseyi\nGroup: CSY2081P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2081P-S2B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2081 Weeks 33-35: 13 Apr – 27 Apr 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260413T090000
+DTEND;TZID=Europe/London:20260413T130000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:CSY2081 Cloud Computing and Big Data
+DESCRIPTION:CSY2081 Cloud Computing and Big Data\nStaff: OYEDEJI Oluseyi\nGroup: CSY2081P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2081P-S2C@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2081 Week 37: 11 May 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260511T090000
+DTEND;TZID=Europe/London:20260511T130000
+SUMMARY:CSY2081 Cloud Computing and Big Data
+DESCRIPTION:CSY2081 Cloud Computing and Big Data\nStaff: OYEDEJI Oluseyi\nGroup: CSY2081P\nLocation: LH311
+LOCATION:LH311
+UID:CSY2081P-S2D@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2087 Data Structures and Algorithms (practical)
+;; Monday 15:00–18:00 | LH401 | Staff: ZHANG Yinghui
+;; Weeks 23-28: 2 Feb – 9 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260202T150000
+DTEND;TZID=Europe/London:20260202T180000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2087 Data Structures and Algorithms (Practical)
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087P Grp2\nLocation: LH401
+LOCATION:LH401
+UID:CSY2087P-S2A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2087P Week 30: 23 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260323T150000
+DTEND;TZID=Europe/London:20260323T180000
+SUMMARY:CSY2087 Data Structures and Algorithms (Practical)
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087P Grp2\nLocation: LH401
+LOCATION:LH401
+UID:CSY2087P-S2B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2087P Weeks 33-35: 13 Apr – 27 Apr 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260413T150000
+DTEND;TZID=Europe/London:20260413T180000
+RRULE:FREQ=WEEKLY;COUNT=3
+SUMMARY:CSY2087 Data Structures and Algorithms (Practical)
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087P Grp2\nLocation: LH401
+LOCATION:LH401
+UID:CSY2087P-S2C@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2087P Week 37: 11 May 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260511T150000
+DTEND;TZID=Europe/London:20260511T180000
+SUMMARY:CSY2087 Data Structures and Algorithms (Practical)
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087P Grp2\nLocation: LH401
+LOCATION:LH401
+UID:CSY2087P-S2D@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2087 Data Structures and Algorithms (online)
+;; Thursday 12:00–13:00 | Online | Staff: ZHANG Yinghui
+;; Weeks 23-28: 5 Feb – 12 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260205T120000
+DTEND;TZID=Europe/London:20260205T130000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2087 Data Structures and Algorithms
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087V\nLocation: Online
+LOCATION:Online
+UID:CSY2087V-S2A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2087V Week 30: 26 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260326T120000
+DTEND;TZID=Europe/London:20260326T130000
+SUMMARY:CSY2087 Data Structures and Algorithms
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087V\nLocation: Online
+LOCATION:Online
+UID:CSY2087V-S2B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2087V Weeks 33-37: 16 Apr – 14 May 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260416T120000
+DTEND;TZID=Europe/London:20260416T130000
+RRULE:FREQ=WEEKLY;COUNT=5
+SUMMARY:CSY2087 Data Structures and Algorithms
+DESCRIPTION:CSY2087 Data Structures and Algorithms\nStaff: ZHANG Yinghui\nGroup: CSY2087V\nLocation: Online
+LOCATION:Online
+UID:CSY2087V-S2C@nile.northampton.ac.uk
+END:VEVENT
+
+;; ──────────────────────────────────────────────────────────
+
+;; CSY2088 Group Project (AI group)
+;; Friday 13:00–17:00 | LH311 | Staff: MU Mu
+;; Weeks 23-28: 6 Feb – 13 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260206T130000
+DTEND;TZID=Europe/London:20260206T170000
+RRULE:FREQ=WEEKLY;COUNT=6
+SUMMARY:CSY2088 Group Project (AI)
+DESCRIPTION:CSY2088 Group Project\nStaff: MU Mu\nGroup: CSY2088P AI\nLocation: LH311
+LOCATION:LH311
+UID:CSY2088P-S2A@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2088 Week 30: 27 Mar 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260327T130000
+DTEND;TZID=Europe/London:20260327T170000
+SUMMARY:CSY2088 Group Project (AI)
+DESCRIPTION:CSY2088 Group Project\nStaff: MU Mu\nGroup: CSY2088P AI\nLocation: LH311
+LOCATION:LH311
+UID:CSY2088P-S2B@nile.northampton.ac.uk
+END:VEVENT
+
+;; CSY2088 Weeks 33-37: 17 Apr – 15 May 2026
+
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20260417T130000
+DTEND;TZID=Europe/London:20260417T170000
+RRULE:FREQ=WEEKLY;COUNT=5
+SUMMARY:CSY2088 Group Project (AI)
+DESCRIPTION:CSY2088 Group Project\nStaff: MU Mu\nGroup: CSY2088P AI\nLocation: LH311
+LOCATION:LH311
+UID:CSY2088P-S2C@nile.northampton.ac.uk
+END:VEVENT
+
+END:VCALENDAR

@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="csrf-token" content="{{ csrf_token }}" id="csrf-meta"/>
+<title>Admin Dashboard — Akosotto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--accent:#f18f01;--bg:#0e1117;--surface:#161b27;--surface2:#1c2333;--surface3:#232b3e;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--green:#2ecc71;--red:#e74c3c;--blue:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* TOPBAR */
+.topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:100}
+.topbar-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem}
+.topbar-logo .icon{width:34px;height:34px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.topbar-badge{background:rgba(241,143,1,.15);color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:2px 10px;font-size:.65rem;font-weight:700;letter-spacing:.04em}
+.topbar-spacer{flex:1}
+.topbar-link{color:var(--text2);font-size:.8rem;text-decoration:none;padding:5px 12px;border-radius:7px;border:1px solid var(--border);transition:all .2s}
+.topbar-link:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+.topbar-link.danger{color:#f87171;border-color:rgba(231,76,60,.3)}
+.topbar-link.danger:hover{background:rgba(231,76,60,.1)}
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:24px 20px}
+h2{font-size:1.3rem;font-weight:800;margin-bottom:16px;color:var(--text)}
+h3{font-size:.9rem;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 16px}
+.stat-card .val{font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-card .lbl{font-size:.72rem;color:var(--text2);margin-top:4px}
+/* SECTIONS */
+.section{margin-bottom:28px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th{background:var(--surface2);font-size:.72rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;text-align:left}
+td{padding:9px 14px;font-size:.82rem;color:var(--text);border-top:1px solid var(--border)}
+tr:hover td{background:var(--surface2)}
+/* TOPIC BARS */
+.topic-row{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--border)}
+.topic-row:first-child{border-top:none}
+.topic-name{font-size:.82rem;font-weight:600;color:var(--text);min-width:120px}
+.topic-bar-wrap{flex:1;height:8px;background:var(--surface3);border-radius:4px;overflow:hidden}
+.topic-bar{height:100%;background:linear-gradient(90deg,var(--accent),#f59e0b);border-radius:4px;transition:width .8s ease}
+.topic-count{font-size:.75rem;color:var(--text2);min-width:40px;text-align:right}
+/* PCT BADGE */
+.pct{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:700}
+.pct.hi{background:rgba(46,204,113,.1);color:var(--green)}
+.pct.mid{background:rgba(251,191,36,.1);color:#fbbf24}
+.pct.lo{background:rgba(231,76,60,.1);color:var(--red)}
+/* REFRESH */
+.refresh-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:5px 12px;border-radius:7px;font-size:.78rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.refresh-btn:hover{color:var(--text);border-color:var(--border2)}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.last-refresh{font-size:.7rem;color:var(--text3)}
+/* COLS */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.cols2{grid-template-columns:1fr}}
+/* FORM INPUTS */
+.adm-input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 12px;font-size:.82rem;outline:none;font-family:inherit;transition:border-color .2s}
+.adm-input:focus{border-color:var(--accent)}
+.adm-textarea{resize:vertical;height:80px;line-height:1.5}
+.adm-label{font-size:.73rem;color:var(--text2);display:block;margin-bottom:4px}
+.adm-btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:.8rem;font-weight:700;font-family:inherit;transition:opacity .2s}
+.adm-btn:hover{opacity:.85}
+.adm-btn.primary{background:var(--accent);color:#fff}
+.adm-btn.ghost{background:var(--surface2);border:1px solid var(--border2);color:var(--text2)}
+.adm-btn.danger{background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.3);color:#f87171}
+.adm-btn.success{background:rgba(46,204,113,.15);border:1px solid var(--green);color:var(--green)}
+.adm-btn.sm{padding:5px 10px;font-size:.74rem}
+.adm-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.adm-field{flex:1;min-width:0}
+.adm-status{font-size:.76rem;margin-top:8px;padding:6px 10px;border-radius:6px;display:none}
+.adm-status.ok{background:rgba(46,204,113,.1);border:1px solid var(--green);color:var(--green)}
+.adm-status.err{background:rgba(231,76,60,.1);border:1px solid var(--red);color:var(--red)}
+.cfg-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.cfg-item:last-child{border-bottom:none}
+.cfg-key{font-size:.78rem;color:var(--text2);width:130px;flex-shrink:0}
+.cfg-val{font-size:.8rem;font-family:monospace;color:var(--text)}
+.cfg-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:700}
+.cfg-badge.ok{background:rgba(46,204,113,.12);color:var(--green)}
+.cfg-badge.warn{background:rgba(241,143,1,.12);color:var(--accent)}
+/* Past papers */
+.pp-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface2);border-radius:8px;margin-bottom:4px;border:1px solid var(--border)}
+.pp-code{font-size:.72rem;background:rgba(241,143,1,.12);color:var(--accent);border-radius:5px;padding:2px 7px;font-weight:700;flex-shrink:0}
+.pp-title{flex:1;font-size:.8rem;color:var(--text)}
+.pp-year{font-size:.72rem;color:var(--text3);flex-shrink:0}
+.pp-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:.8rem;flex-shrink:0;padding:2px 4px;border-radius:4px;transition:all .2s}
+.pp-del:hover{background:rgba(231,76,60,.12);color:#f87171}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo"><div class="icon">🛡</div>Akosotto</div>
+  <span class="topbar-badge">ADMIN</span>
+  <div class="topbar-spacer"></div>
+  <a class="topbar-link" href="/chat">← Back to App</a>
+  <a class="topbar-link danger" href="/admin/logout" style="margin-left:4px">Log Out</a>
+</div>
+
+<div class="container">
+  <h2>📊 Platform Overview</h2>
+
+  <!-- Stat Cards -->
+  {% set s = stats %}
+  <div class="stat-grid">
+    <div class="stat-card"><div class="val">{{ s.get('total_users',0) }}</div><div class="lbl">👥 Total Users</div></div>
+    <div class="stat-card"><div class="val">{{ s.get('active_week',0) }}</div><div class="lbl">🗓 Active This Week</div></div>
+    <div class="stat-card"><div class="val">{{ s.get('active_today',0) }}</div><div class="lbl">☀️ Active Today</div></div>
+    <div class="stat-card"><div class="val">{{ s.get('total_messages',0) }}</div><div class="lbl">💬 Total Messages</div></div>
+    <div class="stat-card"><div class="val">{{ s.get('total_quizzes',0) }}</div><div class="lbl">🎯 Quizzes Taken</div></div>
+    <div class="stat-card"><div class="val">{{ s.get('avg_quiz_pct',0) }}%</div><div class="lbl">📈 Avg Quiz Score</div></div>
+  </div>
+
+  <div class="cols2">
+    <!-- Topics / Intents -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head">
+          <h3 style="margin:0">🗣 Most-Asked Topics</h3>
+        </div>
+        {% set topics = s.get('intent_counts',[]) %}
+        {% if topics %}
+          {% set max_cnt = topics[0].cnt %}
+          {% for t in topics %}
+          <div class="topic-row">
+            <div class="topic-name">{{ t.topic }}</div>
+            <div class="topic-bar-wrap">
+              <div class="topic-bar" style="width:{{ [(t.cnt / max_cnt * 100)|int, 4]|max }}%"></div>
+            </div>
+            <div class="topic-count">{{ t.cnt }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div style="padding:18px;color:var(--text3);font-size:.82rem">No messages yet.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Recent Registrations (compact) -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head"><h3 style="margin:0">🆕 Recent Registrations</h3></div>
+        <table>
+          <thead><tr><th>Name</th><th>Student ID</th><th>Joined</th></tr></thead>
+          <tbody>
+            {% for u in s.get('recent_users',[]) %}
+            <tr>
+              <td>{{ u.name }}</td>
+              <td style="color:var(--text2)">{{ u.student_id[:3] }}***</td>
+              <td style="color:var(--text3)">{{ u.created_at[:10] if u.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+            {% if not s.get('recent_users') %}
+            <tr><td colspan="3" style="color:var(--text3)">No users yet.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz by Module -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head"><h3 style="margin:0">🎯 Quiz Performance by Module</h3></div>
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Attempts</th><th>Avg Score</th><th>Best Score</th></tr>
+        </thead>
+        <tbody>
+          {% for m in s.get('quiz_by_module',[]) %}
+          <tr>
+            <td><strong>{{ m.code }}</strong> <span style="color:var(--text2);font-size:.76rem">{{ m.name[:35] }}{% if m.name|length > 35 %}…{% endif %}</span></td>
+            <td style="color:var(--text2)">{{ m.attempts }}</td>
+            <td>
+              {% set avg = m.avg_pct %}
+              <span class="pct {{ 'hi' if avg >= 60 else ('mid' if avg >= 40 else 'lo') }}">{{ avg }}%</span>
+            </td>
+            <td>
+              {% set best = m.best_pct %}
+              <span class="pct {{ 'hi' if best >= 70 else ('mid' if best >= 50 else 'lo') }}">{{ best }}%</span>
+            </td>
+          </tr>
+          {% endfor %}
+          {% if not s.get('quiz_by_module') %}
+          <tr><td colspan="4" style="color:var(--text3)">No quiz data yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- User Management (full table with delete) -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">👥 User Management</h3>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input id="user-search" type="text" placeholder="Search name / ID…" oninput="filterUsers()"
+            style="background:var(--surface2);border:1px solid var(--border2);border-radius:7px;color:var(--text);padding:5px 10px;font-size:.78rem;outline:none;font-family:inherit;width:180px"/>
+          <span class="last-refresh" id="user-count"></span>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="user-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Student ID</th><th>Email</th>
+              <th>XP</th><th>🔥 Streak</th><th>Last Active</th><th>Joined</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="user-tbody">
+            {% for u in users %}
+            <tr id="user-row-{{ u.id }}" data-search="{{ u.name|lower }} {{ u.student_id|lower }} {{ (u.email or '')|lower }}">
+              <td style="color:var(--text3)">{{ u.id }}</td>
+              <td><strong>{{ u.name }}</strong></td>
+              <td style="color:var(--text2)">{{ u.student_id[:3] }}***</td>
+              <td style="color:var(--text3);font-size:.75rem">
+                {%- if u.email and u.email_consent -%}
+                  <span title="{{ u.email }}">{{ u.email }}</span>
+                {%- elif u.email and not u.email_consent -%}
+                  <span style="color:var(--text3);font-style:italic" title="Student has not given permission to view email">🔒 hidden</span>
+                {%- else -%}—{%- endif -%}
+              </td>
+              <td style="color:var(--accent);font-weight:700">{{ u.xp or 0 }}</td>
+              <td style="color:#fb923c">{{ u.streak_days or 0 }}d</td>
+              <td style="color:var(--text3);font-size:.75rem">{{ u.last_active_date or '—' }}</td>
+              <td style="color:var(--text3);font-size:.75rem">{{ u.created_at[:10] if u.created_at else '—' }}</td>
+              <td>
+                <button onclick="confirmDeleteUser({{ u.id }}, '{{ u.name }}')"
+                  style="background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.3);color:#f87171;
+                         padding:4px 10px;border-radius:6px;font-size:.74rem;cursor:pointer;font-family:inherit;
+                         transition:all .2s"
+                  onmouseover="this.style.background='rgba(231,76,60,.25)'"
+                  onmouseout="this.style.background='rgba(231,76,60,.12)'">
+                  🗑 Delete
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not users %}
+            <tr><td colspan="9" style="color:var(--text3)">No users yet.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TOOLS ROW: Announcement + Email Config
+  ══════════════════════════════════════════ -->
+  <div class="cols2">
+
+    <!-- Announcement Manager -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head"><h3 style="margin:0">📢 Site Announcement</h3></div>
+        <div style="padding:16px">
+          <label class="adm-label">Current message <span style="color:var(--text3)">(blank = none)</span></label>
+          <textarea class="adm-input adm-textarea" id="announce-msg" placeholder="e.g. 📅 Semester 2 deadlines updated. Check your timetable!">{{ announcement or '' }}</textarea>
+          <div class="adm-row" style="margin-top:10px">
+            <button class="adm-btn primary" onclick="saveAnnouncement()">💾 Save</button>
+            <button class="adm-btn danger" onclick="clearAnnouncement()">✕ Clear</button>
+          </div>
+          <div class="adm-status" id="ann-status"></div>
+          <div style="font-size:.68rem;color:var(--text3);margin-top:8px">Shown as a dismissable banner at the top of every chat page.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email Config (DB-backed — no env vars needed) -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head">
+          <h3 style="margin:0">📧 Email Config</h3>
+          <span class="cfg-badge {{ 'ok' if email_configured else 'warn' }}">{{ '✅ Active' if email_configured else '⚠️ Not set' }}</span>
+        </div>
+        <div style="padding:16px">
+          <div style="font-size:.72rem;color:var(--text3);margin-bottom:12px;line-height:1.55;background:var(--surface2);border-radius:8px;padding:9px 11px">
+            💡 Save your Gmail SMTP credentials here — no environment variables needed.
+            Use a <a href="https://myaccount.google.com/apppasswords" target="_blank" style="color:var(--accent)">Gmail App Password</a>, not your normal password.
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="grid-column:1/-1">
+              <label class="adm-label">From Email (MAIL_USER)</label>
+              <input class="adm-input" id="cfg-mail-user" type="email" placeholder="akosotto@gmail.com" value="{{ mail_user or '' }}"/>
+            </div>
+            <div style="grid-column:1/-1">
+              <label class="adm-label">App Password</label>
+              <input class="adm-input" id="cfg-mail-pw" type="password" placeholder="xxxx xxxx xxxx xxxx (leave blank to keep current)"/>
+            </div>
+            <div>
+              <label class="adm-label">SMTP Host</label>
+              <input class="adm-input" id="cfg-mail-host" type="text" placeholder="smtp.gmail.com" value="{{ mail_host or 'smtp.gmail.com' }}"/>
+            </div>
+            <div>
+              <label class="adm-label">SMTP Port</label>
+              <input class="adm-input" id="cfg-mail-port" type="number" placeholder="587" value="587"/>
+            </div>
+            <div style="grid-column:1/-1">
+              <label class="adm-label">App URL (for unsubscribe links)</label>
+              <input class="adm-input" id="cfg-app-url" type="url" placeholder="https://your-app.onrender.com" value="http://localhost:5000"/>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:flex-end">
+            <button class="adm-btn primary" onclick="saveEmailConfig()">💾 Save Config</button>
+            <div style="display:flex;gap:6px;flex:1;min-width:200px">
+              <input class="adm-input" id="test-email-to" type="email" placeholder="Test recipient email" value="{{ admin_email or '' }}" style="flex:1"/>
+              <button class="adm-btn success" onclick="sendTestEmail()">📤 Test</button>
+            </div>
+          </div>
+          <div class="adm-status" id="email-status"></div>
+          <div style="font-size:.69rem;color:var(--text3);margin-top:8px">Reminders: 4, 2, 1 days before deadline · Only sent to users who gave consent at registration.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SEND MANUAL REMINDERS
+  ══════════════════════════════════════════ -->
+  <div class="section" style="max-width:900px;margin:0 auto 20px">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">🔔 Send Manual Deadline Reminders</h3>
+        <span style="font-size:.72rem;color:var(--text3)">Send a one-off reminder email to a student or all students</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-size:.72rem;color:var(--text3);margin-bottom:14px;background:var(--surface2);border-radius:8px;padding:9px 11px;line-height:1.55">
+          💡 Reminders show the student's upcoming deadlines (next 14 days) extracted from their uploaded assessment briefs.
+          Only students who gave email consent and have upcoming deadlines will receive a message.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1;min-width:220px">
+            <label class="adm-label">Student Email (or leave blank to send to all)</label>
+            <input class="adm-input" id="reminder-email-to" type="email" placeholder="student@northampton.ac.uk"/>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="adm-btn primary" onclick="sendManualReminder(false)">📧 Send to Student</button>
+            <button class="adm-btn ghost" onclick="sendManualReminder(true)">📣 Broadcast to All</button>
+          </div>
+        </div>
+        <div class="adm-status" id="reminder-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       DATA TOOLS ROW: Export + Import
+  ══════════════════════════════════════════ -->
+  <div class="cols2">
+
+    <!-- Export Users CSV -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head"><h3 style="margin:0">📤 Export Users</h3></div>
+        <div style="padding:16px">
+          <p style="font-size:.8rem;color:var(--text2);margin-bottom:14px;line-height:1.5">Download all users and their stats as a CSV file. Useful for reporting or backups.</p>
+          <button class="adm-btn primary" onclick="exportUsersCSV()">⬇ Download Users CSV</button>
+          <div class="adm-status" id="export-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module Import -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head"><h3 style="margin:0">📘 Bulk Module Import</h3></div>
+        <div style="padding:16px">
+          <label class="adm-label">Upload a CSV or Excel to fix/add modules for any course</label>
+          <div style="font-size:.72rem;color:var(--text3);margin-bottom:12px;line-height:1.7">
+            Required columns: <code style="background:var(--surface2);padding:1px 5px;border-radius:4px">course_code, module_code, module_name, year, semester, credits, compulsory</code><br/>
+            — Existing modules are <strong>updated</strong>; new ones are <strong>inserted</strong>.<br/>
+            — Leave <code style="background:var(--surface2);padding:1px 5px;border-radius:4px">course_code</code> blank to add a module without linking it to a course.<br/>
+            — <code style="background:var(--surface2);padding:1px 5px;border-radius:4px">compulsory</code> = 1 for core, 0 for optional.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <a href="/api/admin/module-import-template" class="adm-btn ghost" style="text-decoration:none">⬇️ Download Template</a>
+            <input type="file" id="mod-import-file" accept=".csv" style="display:none" onchange="importModules(this)"/>
+            <button class="adm-btn" onclick="document.getElementById('mod-import-file').click()">📂 Upload CSV</button>
+          </div>
+          <div class="adm-status" id="mod-import-status" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import CSV (deadlines) -->
+    <div class="section">
+      <div class="panel">
+        <div class="section-head"><h3 style="margin:0">📥 Bulk Deadline Import</h3></div>
+        <div style="padding:16px">
+          <label class="adm-label">Upload a CSV to bulk-add deadlines</label>
+          <div style="font-size:.72rem;color:var(--text3);margin-bottom:10px;line-height:1.5">
+            Format: <code style="background:var(--surface2);padding:1px 5px;border-radius:4px">module_code,title,type,due_date,weight_pct</code><br/>
+            Dates must be <code style="background:var(--surface2);padding:1px 5px;border-radius:4px">YYYY-MM-DD</code> format.
+          </div>
+          <input type="file" id="import-csv-file" accept=".csv" style="display:none" onchange="importCSV(this)"/>
+          <button class="adm-btn ghost" onclick="document.getElementById('import-csv-file').click()">📂 Choose CSV</button>
+          <div class="adm-status" id="import-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PAST PAPERS MANAGER
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">📄 Past Papers Manager</h3>
+        <button class="refresh-btn" onclick="loadPastPapers()">↺ Refresh</button>
+      </div>
+      <div style="padding:16px">
+        <!-- Add form -->
+        <div style="background:var(--surface2);border-radius:10px;padding:14px;margin-bottom:16px">
+          <div style="font-size:.73rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">➕ Add Past Paper</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <div>
+              <label class="adm-label">Module Code</label>
+              <input class="adm-input" id="pp-code" type="text" placeholder="CSY2088" maxlength="10" oninput="this.value=this.value.toUpperCase()"/>
+            </div>
+            <div>
+              <label class="adm-label">Year</label>
+              <input class="adm-input" id="pp-year" type="number" placeholder="2023" min="2010" max="2030"/>
+            </div>
+            <div style="grid-column:1/-1">
+              <label class="adm-label">Title</label>
+              <input class="adm-input" id="pp-title" type="text" placeholder="e.g. Group Project Final Exam 2023"/>
+            </div>
+            <div style="grid-column:1/-1">
+              <label class="adm-label">URL <span style="color:var(--text3)">(link to PDF or page)</span></label>
+              <input class="adm-input" id="pp-url" type="url" placeholder="https://nile.northampton.ac.uk/…"/>
+            </div>
+          </div>
+          <button class="adm-btn primary" onclick="addPastPaper()">Add Past Paper</button>
+          <div class="adm-status" id="pp-add-status"></div>
+        </div>
+        <!-- List -->
+        <div id="pp-list">
+          <div style="text-align:center;padding:16px;color:var(--text3);font-size:.8rem">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       DAILY CHALLENGE MANAGER
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">⚡ Daily Challenge Questions</h3>
+        <button class="refresh-btn" onclick="loadChallengeQuestions()">↺ Refresh</button>
+      </div>
+      <div style="padding:16px">
+        <div style="font-size:.75rem;color:var(--text3);margin-bottom:12px">
+          Each day Akosotto picks one question from the <strong>quiz_questions</strong> pool as the Daily Challenge.
+          Add questions below — they'll enter the pool and be randomly selected.
+        </div>
+        <!-- Add single question form -->
+        <div style="background:var(--surface2);border-radius:10px;padding:14px;margin-bottom:16px">
+          <div style="font-size:.73rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">➕ Add Challenge Question</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <div>
+              <label style="font-size:.72rem;color:var(--text2)">Module Code</label>
+              <input id="ch-code" class="adm-input" placeholder="e.g. CSY2088" style="width:100%"/>
+            </div>
+            <div>
+              <label style="font-size:.72rem;color:var(--text2)">Difficulty</label>
+              <select id="ch-diff" class="adm-input" style="width:100%">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:8px">
+            <label style="font-size:.72rem;color:var(--text2)">Question</label>
+            <textarea id="ch-q" class="adm-input" rows="2" placeholder="Type the question…" style="width:100%;resize:vertical"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <div><label style="font-size:.72rem;color:var(--text2)">Option A</label><input id="ch-a" class="adm-input" placeholder="Option A" style="width:100%"/></div>
+            <div><label style="font-size:.72rem;color:var(--text2)">Option B</label><input id="ch-b" class="adm-input" placeholder="Option B" style="width:100%"/></div>
+            <div><label style="font-size:.72rem;color:var(--text2)">Option C</label><input id="ch-c" class="adm-input" placeholder="Option C" style="width:100%"/></div>
+            <div><label style="font-size:.72rem;color:var(--text2)">Option D</label><input id="ch-d" class="adm-input" placeholder="Option D" style="width:100%"/></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <div>
+              <label style="font-size:.72rem;color:var(--text2)">Correct Answer</label>
+              <select id="ch-ans" class="adm-input" style="width:100%">
+                <option value="A">A</option><option value="B">B</option>
+                <option value="C">C</option><option value="D">D</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:.72rem;color:var(--text2)">Explanation (optional)</label>
+              <input id="ch-exp" class="adm-input" placeholder="Brief explanation…" style="width:100%"/>
+            </div>
+          </div>
+          <button class="adm-btn" onclick="addChallengeQuestion()">Add to Pool</button>
+          <div class="adm-status" id="ch-status"></div>
+        </div>
+        <!-- Questions list -->
+        <div id="ch-list" style="font-size:.8rem;color:var(--text2)">
+          <div style="text-align:center;padding:16px;color:var(--text3)">Click ↺ Refresh to load questions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ADMIN ACCOUNTS MANAGER
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">👤 Admin Accounts</h3>
+        <button class="refresh-btn" onclick="loadAdminAccounts()">↺ Refresh</button>
+      </div>
+      <div style="padding:16px">
+        <!-- Add admin form -->
+        <div style="background:var(--surface2);border-radius:10px;padding:13px;margin-bottom:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">➕ Add Admin Account</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
+            <div>
+              <label class="adm-label">Username</label>
+              <input class="adm-input" id="new-adm-user" type="text" placeholder="username"/>
+            </div>
+            <div>
+              <label class="adm-label">Password</label>
+              <input class="adm-input" id="new-adm-pw" type="password" placeholder="min 6 chars"/>
+            </div>
+            <div>
+              <label class="adm-label">Role</label>
+              <select class="adm-input" id="new-adm-role">
+                <option value="admin">admin</option>
+                <option value="superadmin">superadmin</option>
+                <option value="viewer">viewer</option>
+              </select>
+            </div>
+          </div>
+          <button class="adm-btn primary" onclick="addAdminAccount()">➕ Create Admin</button>
+          <div class="adm-status" id="adm-acct-status"></div>
+        </div>
+        <!-- Accounts table -->
+        <div id="admin-accounts-container">
+          {% if admin_accounts %}
+          <table style="width:100%;border-collapse:collapse;font-size:.78rem">
+            <thead>
+              <tr style="background:var(--surface2)">
+                <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Username</th>
+                <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Role</th>
+                <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Created</th>
+                <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Last Login</th>
+                <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-accounts-tbody">
+              {% for a in admin_accounts %}
+              <tr id="adm-row-{{ a.id }}" style="border-top:1px solid rgba(255,255,255,.05)">
+                <td style="padding:7px 10px;font-weight:600;color:var(--text1)">{{ a.username }}</td>
+                <td style="padding:7px 10px">
+                  <span style="background:rgba(241,143,1,.12);color:var(--accent);border-radius:8px;padding:2px 8px;font-size:.69rem;font-weight:700">{{ a.role or 'admin' }}</span>
+                </td>
+                <td style="padding:7px 10px;color:var(--text3);font-size:.74rem">{{ a.created_at[:10] if a.created_at else '—' }}</td>
+                <td style="padding:7px 10px;color:var(--text3);font-size:.74rem">{{ a.last_login[:16] if a.last_login else 'Never' }}</td>
+                <td style="padding:7px 10px">
+                  <button onclick="deleteAdminAccount({{ a.id }}, '{{ a.username }}')"
+                    style="background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.25);color:#f87171;
+                           padding:3px 9px;border-radius:6px;font-size:.7rem;cursor:pointer;font-family:inherit"
+                    onmouseover="this.style.background='rgba(231,76,60,.22)'"
+                    onmouseout="this.style.background='rgba(231,76,60,.1)'">🗑 Delete</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div style="text-align:center;padding:14px;color:var(--text3);font-size:.8rem">No admin accounts loaded.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       AUDIT LOG (GDPR accountability)
+  ══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="panel">
+      <div class="section-head">
+        <h3 style="margin:0">🔍 Admin Audit Log</h3>
+        <span style="font-size:.72rem;color:var(--text3)">Logged in as: <strong style="color:var(--accent)">{{ admin_username }}</strong></span>
+      </div>
+      <div style="padding:16px;overflow-x:auto">
+        {% if audit_log %}
+        <table style="width:100%;border-collapse:collapse;font-size:.76rem">
+          <thead>
+            <tr style="background:var(--surface2)">
+              <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Time</th>
+              <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Admin</th>
+              <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Action</th>
+              <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Target</th>
+              <th style="padding:7px 10px;text-align:left;color:var(--text3);font-weight:600">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in audit_log %}
+            <tr style="border-top:1px solid rgba(255,255,255,.05)">
+              <td style="padding:6px 10px;color:var(--text3)">{{ entry.timestamp[:16] if entry.timestamp else '—' }}</td>
+              <td style="padding:6px 10px;color:var(--accent);font-weight:600">{{ entry.admin_user }}</td>
+              <td style="padding:6px 10px;color:var(--text2)">{{ entry.action }}</td>
+              <td style="padding:6px 10px;color:var(--text3)">{{ entry.target or '—' }}</td>
+              <td style="padding:6px 10px;color:var(--text3);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ entry.detail }}">{{ entry.detail or '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div style="text-align:center;padding:20px;color:var(--text3);font-size:.82rem">No admin actions logged yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div id="del-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(3px)">
+    <div style="background:#1c2333;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px 26px;max-width:380px;width:90%;text-align:center">
+      <div style="font-size:2rem;margin-bottom:10px">⚠️</div>
+      <div style="font-size:1rem;font-weight:700;margin-bottom:8px">Delete User?</div>
+      <div style="font-size:.82rem;color:#94a3b8;margin-bottom:20px;line-height:1.5" id="del-msg">
+        This will permanently delete the user and ALL their data — timetable, grades, quiz history, chat history. This cannot be undone.
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button onclick="closeDelModal()" style="flex:1;padding:10px;background:transparent;border:1px solid rgba(255,255,255,.12);color:#94a3b8;border-radius:9px;cursor:pointer;font-size:.86rem;font-family:inherit;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.06)'" onmouseout="this.style.background='transparent'">Cancel</button>
+        <button id="del-confirm-btn" style="flex:1;padding:10px;background:#e74c3c;border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:.86rem;font-weight:700;font-family:inherit;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Delete</button>
+      </div>
+      <div id="del-feedback" style="margin-top:12px;font-size:.78rem;display:none"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── User search filter ──────────────────────────────────
+function filterUsers(){
+  const q = document.getElementById('user-search').value.toLowerCase();
+  const rows = document.querySelectorAll('#user-tbody tr[data-search]');
+  let visible = 0;
+  rows.forEach(r => {
+    const match = !q || r.dataset.search.includes(q);
+    r.style.display = match ? '' : 'none';
+    if(match) visible++;
+  });
+  const cnt = document.getElementById('user-count');
+  if(cnt) cnt.textContent = visible + ' user' + (visible !== 1 ? 's' : '');
+}
+// Init count on load
+window.addEventListener('DOMContentLoaded', filterUsers);
+
+// ── Delete flow ─────────────────────────────────────────
+let _delUserId = null;
+
+function confirmDeleteUser(id, name){
+  _delUserId = id;
+  document.getElementById('del-msg').innerHTML =
+    `This will permanently delete <strong>${name}</strong> (ID: ${id}) and ALL their data — timetable, grades, quiz history, chat history.<br><br>This <strong>cannot be undone.</strong>`;
+  document.getElementById('del-feedback').style.display = 'none';
+  document.getElementById('del-overlay').style.display = 'flex';
+}
+
+function closeDelModal(){
+  document.getElementById('del-overlay').style.display = 'none';
+  _delUserId = null;
+}
+
+document.getElementById('del-confirm-btn').addEventListener('click', async () => {
+  if(!_delUserId) return;
+  const btn = document.getElementById('del-confirm-btn');
+  const fb  = document.getElementById('del-feedback');
+  btn.disabled = true;
+  btn.textContent = 'Deleting…';
+  try {
+    const res = await fetch(`/api/admin/delete-user/${_delUserId}`, { method: 'DELETE' });
+    const d = await res.json();
+    if(d.ok){
+      // Remove row from table
+      const row = document.getElementById(`user-row-${_delUserId}`);
+      if(row) row.remove();
+      closeDelModal();
+      filterUsers();
+      // Refresh stat count
+      const card = document.querySelector('.stat-card .val');
+      if(card) card.textContent = parseInt(card.textContent) - 1;
+    } else {
+      fb.style.cssText = 'display:block;color:#f87171';
+      fb.textContent = '❌ ' + (d.error || 'Failed to delete.');
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+    }
+  } catch(e) {
+    fb.style.cssText = 'display:block;color:#f87171';
+    fb.textContent = '❌ Connection error.';
+    btn.disabled = false;
+    btn.textContent = 'Delete';
+  }
+});
+
+// Close modal on backdrop click
+document.getElementById('del-overlay').addEventListener('click', e => {
+  if(e.target === document.getElementById('del-overlay')) closeDelModal();
+});
+
+// Auto-refresh stats every 60 seconds
+setTimeout(()=>location.reload(), 60000);
+
+// ── CSRF token helper ────────────────────────────────────
+const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+function jPost(url, body){
+  return fetch(url, {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':CSRF}, body:JSON.stringify(body)});
+}
+function jDelete(url){
+  return fetch(url, {method:'DELETE', headers:{'X-CSRF-Token':CSRF}});
+}
+function showStatus(id, ok, msg){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.className = 'adm-status ' + (ok ? 'ok' : 'err');
+  el.style.display = 'block';
+  el.textContent = msg;
+  if(ok) setTimeout(()=>{el.style.display='none';},4000);
+}
+
+// ── MANUAL REMINDERS ─────────────────────────────────────
+async function sendManualReminder(broadcast){
+  const input = document.getElementById('reminder-email-to');
+  const to = broadcast ? 'all' : (input?.value?.trim() || '');
+  if(!broadcast && !to){ showStatus('reminder-status', false, '❌ Enter a student email address'); return; }
+  const label = broadcast ? 'all students' : to;
+  showStatus('reminder-status', true, `⏳ Sending reminder to ${label}…`);
+  try {
+    const r = await jPost('/api/admin/send-reminder', {to});
+    const d = await r.json();
+    showStatus('reminder-status', d.ok, d.ok ? `✅ ${d.message}` : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('reminder-status', false, '❌ Network error'); }
+}
+
+// ── ANNOUNCEMENT ─────────────────────────────────────────
+async function saveAnnouncement(){
+  const msg = document.getElementById('announce-msg').value.trim();
+  try {
+    const r = await jPost('/api/admin/announcement', {message: msg});
+    const d = await r.json();
+    showStatus('ann-status', d.ok, d.ok ? '✅ Saved!' : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('ann-status', false, '❌ Network error'); }
+}
+async function clearAnnouncement(){
+  document.getElementById('announce-msg').value = '';
+  try {
+    const r = await jDelete('/api/admin/announcement');
+    const d = await r.json();
+    showStatus('ann-status', d.ok, d.ok ? '✅ Cleared!' : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('ann-status', false, '❌ Network error'); }
+}
+
+// ── TEST EMAIL ────────────────────────────────────────────
+async function sendTestEmail(){
+  const to = document.getElementById('test-email-to')?.value?.trim();
+  if(!to){ showStatus('email-status', false, '❌ Enter an email address'); return; }
+  showStatus('email-status', true, '⏳ Sending…');
+  try {
+    const r = await jPost('/api/admin/test-email', {to});
+    const d = await r.json();
+    showStatus('email-status', d.ok, d.ok ? '✅ Test email sent!' : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('email-status', false, '❌ Network error'); }
+}
+
+// ── SAVE EMAIL CONFIG ────────────────────────────────────
+async function saveEmailConfig(){
+  const user = document.getElementById('cfg-mail-user')?.value?.trim()  || '';
+  const pw   = document.getElementById('cfg-mail-pw')?.value?.trim()    || '';
+  const host = document.getElementById('cfg-mail-host')?.value?.trim()  || 'smtp.gmail.com';
+  const port = document.getElementById('cfg-mail-port')?.value?.trim()  || '587';
+  const appUrl = document.getElementById('cfg-app-url')?.value?.trim()  || '';
+  if(!user){ showStatus('email-status', false, '❌ Email address is required'); return; }
+  const payload = { MAIL_HOST: host, MAIL_PORT: port, MAIL_USER: user, MAIL_TLS: '1' };
+  if(pw) payload.MAIL_PASSWORD = pw;
+  if(appUrl) payload.APP_URL = appUrl;
+  showStatus('email-status', true, '⏳ Saving…');
+  try {
+    const r = await jPost('/api/admin/email-config', payload);
+    const d = await r.json();
+    showStatus('email-status', d.ok, d.ok ? '✅ Email config saved!' : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('email-status', false, '❌ Network error'); }
+}
+
+// ── ADMIN ACCOUNTS ───────────────────────────────────────
+async function loadAdminAccounts(){
+  const tbody = document.getElementById('admin-accounts-tbody');
+  if(!tbody) return;
+  try {
+    const r = await fetch('/api/admin/accounts');
+    const d = await r.json();
+    if(!d.ok || !d.accounts || !d.accounts.length){
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:14px;color:var(--text3);font-size:.8rem">No admin accounts found.</td></tr>';
+      return;
+    }
+    const roleColor = { superadmin:'#f18f01', admin:'#6366f1', viewer:'#22c55e' };
+    tbody.innerHTML = d.accounts.map(a => `
+      <tr>
+        <td>${esc(a.username)}</td>
+        <td><span style="background:${roleColor[a.role]||'#475569'}22;color:${roleColor[a.role]||'#94a3b8'};border:1px solid ${roleColor[a.role]||'#475569'}44;border-radius:6px;padding:2px 10px;font-size:.72rem;font-weight:600">${esc(a.role||'admin')}</span></td>
+        <td style="color:var(--text3);font-size:.8rem">${a.last_login ? new Date(a.last_login).toLocaleString() : '—'}</td>
+        <td>
+          <button class="adm-btn danger" style="padding:4px 10px;font-size:.75rem" onclick="deleteAdminAccount(${a.id},'${esc(a.username)}')">🗑 Delete</button>
+        </td>
+      </tr>`).join('');
+  } catch(e){
+    if(tbody) tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:var(--red);font-size:.8rem">Error loading.</td></tr>';
+  }
+}
+
+async function addAdminAccount(){
+  const username = document.getElementById('new-adm-user')?.value?.trim();
+  const password = document.getElementById('new-adm-pw')?.value?.trim();
+  const role     = document.getElementById('new-adm-role')?.value || 'admin';
+  if(!username || !password){
+    showStatus('adm-acct-status', false, '❌ Username and password are required'); return;
+  }
+  showStatus('adm-acct-status', true, '⏳ Creating…');
+  try {
+    const r = await jPost('/api/admin/accounts', {username, password, role});
+    const d = await r.json();
+    if(d.ok){
+      showStatus('adm-acct-status', true, '✅ Admin account created!');
+      document.getElementById('new-adm-user').value = '';
+      document.getElementById('new-adm-pw').value = '';
+      loadAdminAccounts();
+    } else {
+      showStatus('adm-acct-status', false, '❌ ' + (d.error||'Failed'));
+    }
+  } catch(e){ showStatus('adm-acct-status', false, '❌ Network error'); }
+}
+
+async function deleteAdminAccount(id, username){
+  if(!confirm(`Delete admin "${username}"? This cannot be undone.`)) return;
+  showStatus('adm-acct-status', true, '⏳ Deleting…');
+  try {
+    const r = await fetch(`/api/admin/accounts/${id}`, {
+      method:'DELETE', headers:{'X-CSRF-Token':CSRF, 'Content-Type':'application/json'}
+    });
+    const d = await r.json();
+    if(d.ok){
+      showStatus('adm-acct-status', true, '✅ Account deleted.');
+      loadAdminAccounts();
+    } else {
+      showStatus('adm-acct-status', false, '❌ ' + (d.error||'Failed'));
+    }
+  } catch(e){ showStatus('adm-acct-status', false, '❌ Network error'); }
+}
+
+// ── EXPORT USERS CSV ─────────────────────────────────────
+async function exportUsersCSV(){
+  showStatus('export-status', true, '⏳ Generating…');
+  try {
+    const r = await fetch('/api/admin/export-users');
+    if(!r.ok){ showStatus('export-status', false, '❌ Export failed'); return; }
+    const blob = await r.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'akosotto-users.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showStatus('export-status', true, '✅ Downloaded!');
+  } catch(e){ showStatus('export-status', false, '❌ Network error'); }
+}
+
+// ── IMPORT CSV ────────────────────────────────────────────
+async function importModules(input){
+  const file = input.files[0];
+  if(!file) return;
+  showStatus('mod-import-status', true, '⏳ Importing modules…');
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('type', 'modules');
+  fd.append('csrf_token', CSRF);
+  try {
+    const r = await fetch('/api/admin/import-csv', {method:'POST', headers:{'X-CSRF-Token':CSRF}, body:fd});
+    const d = await r.json();
+    if(d.ok){
+      let msg = `✅ ${d.inserted} module(s) imported/updated.`;
+      if(d.errors && d.errors.length)
+        msg += ` ⚠️ ${d.errors.length} warning(s): ${d.errors.slice(0,3).join(' | ')}`;
+      showStatus('mod-import-status', true, msg);
+    } else {
+      showStatus('mod-import-status', false, '❌ ' + (d.error||'Import failed'));
+    }
+  } catch(e){ showStatus('mod-import-status', false, '❌ Network error'); }
+  input.value = '';
+}
+
+async function importCSV(input){
+  const file = input.files[0];
+  if(!file) return;
+  showStatus('import-status', true, '⏳ Uploading…');
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('type', 'deadlines');
+  fd.append('csrf_token', CSRF);
+  try {
+    const r = await fetch('/api/admin/import-csv', {method:'POST', headers:{'X-CSRF-Token':CSRF}, body:fd});
+    const d = await r.json();
+    showStatus('import-status', d.ok, d.ok ? `✅ Imported ${d.inserted||0} rows.` : '❌ ' + (d.error||'Failed'));
+  } catch(e){ showStatus('import-status', false, '❌ Network error'); }
+  input.value = '';
+}
+
+// ── PAST PAPERS ──────────────────────────────────────────
+// ── Daily Challenge Questions ─────────────────────────────
+async function loadChallengeQuestions(){
+  const list = document.getElementById('ch-list');
+  try {
+    const d = await fetch('/api/admin/challenge-questions').then(r=>r.json());
+    if(!d.ok || !d.questions.length){
+      list.innerHTML = '<div style="color:var(--text3);text-align:center;padding:12px">No questions in pool yet.</div>';
+      return;
+    }
+    list.innerHTML = d.questions.map(q=>`
+      <div style="background:var(--surface2);border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div>
+          <span style="font-size:.7rem;background:var(--accent2);color:#fff;padding:2px 6px;border-radius:4px;margin-right:6px">${q.module_code||'General'}</span>
+          <span style="font-size:.7rem;color:var(--text3)">${q.difficulty||'Medium'}</span>
+          <div style="margin-top:4px;font-weight:600;font-size:.82rem">${q.question_text}</div>
+          <div style="font-size:.72rem;color:var(--text2);margin-top:3px">A: ${q.option_a} · B: ${q.option_b}${q.option_c?` · C: ${q.option_c}`:''} · ✅ ${q.correct_answer}</div>
+        </div>
+        <button onclick="deleteChallenge(${q.id})" style="background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.3);color:#f87171;border-radius:6px;padding:4px 8px;font-size:.7rem;cursor:pointer;white-space:nowrap">🗑 Delete</button>
+      </div>`).join('');
+  } catch(e){ list.innerHTML = '<div style="color:var(--red)">Error loading questions</div>'; }
+}
+async function addChallengeQuestion(){
+  const status = document.getElementById('ch-status');
+  const body = {
+    module_code:    document.getElementById('ch-code').value.trim(),
+    question_text:  document.getElementById('ch-q').value.trim(),
+    option_a:       document.getElementById('ch-a').value.trim(),
+    option_b:       document.getElementById('ch-b').value.trim(),
+    option_c:       document.getElementById('ch-c').value.trim(),
+    option_d:       document.getElementById('ch-d').value.trim(),
+    correct_answer: document.getElementById('ch-ans').value,
+    difficulty:     document.getElementById('ch-diff').value,
+    explanation:    document.getElementById('ch-exp').value.trim(),
+  };
+  if(!body.question_text||!body.option_a||!body.option_b){
+    status.textContent='⚠️ Question and options A & B are required'; status.className='adm-status err'; return;
+  }
+  const r = await fetch('/api/admin/challenge-questions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d = await r.json();
+  status.textContent = d.ok ? '✅ '+d.message : '❌ '+d.error;
+  status.className = 'adm-status '+(d.ok?'ok':'err');
+  if(d.ok){ ['ch-code','ch-q','ch-a','ch-b','ch-c','ch-d','ch-exp'].forEach(id=>document.getElementById(id).value=''); loadChallengeQuestions(); }
+}
+async function deleteChallenge(id){
+  if(!confirm('Delete this challenge question?')) return;
+  await fetch(`/api/admin/challenge-questions/${id}`,{method:'DELETE'});
+  loadChallengeQuestions();
+}
+
+async function loadPastPapers(){
+  const container = document.getElementById('pp-list');
+  try {
+    const r = await fetch('/api/past-papers');
+    const d = await r.json();
+    if(!d.ok || !d.papers || !d.papers.length){
+      container.innerHTML = '<div style="text-align:center;padding:14px;color:var(--text3);font-size:.8rem">No past papers added yet.</div>';
+      return;
+    }
+    container.innerHTML = d.papers.map(p => `
+      <div class="pp-row">
+        <span class="pp-code">${esc(p.module_code)}</span>
+        <a class="pp-title" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(p.title)}</a>
+        <span class="pp-year">${p.year||'—'}</span>
+        <button class="pp-del" onclick="deletePastPaper(${p.id})" title="Remove">🗑</button>
+      </div>`).join('');
+  } catch(e){
+    container.innerHTML = '<div style="padding:14px;color:var(--red);font-size:.8rem">Error loading.</div>';
+  }
+}
+
+async function addPastPaper(){
+  const code  = document.getElementById('pp-code').value.trim();
+  const title = document.getElementById('pp-title').value.trim();
+  const url   = document.getElementById('pp-url').value.trim();
+  const year  = document.getElementById('pp-year').value.trim();
+  if(!code || !title || !url){ showStatus('pp-add-status', false, '❌ Module code, title, and URL are required'); return; }
+  try {
+    const r = await jPost('/api/admin/past-papers', {module_code:code, title, url, year:year||null});
+    const d = await r.json();
+    if(d.ok){
+      showStatus('pp-add-status', true, '✅ Past paper added!');
+      document.getElementById('pp-code').value='';
+      document.getElementById('pp-title').value='';
+      document.getElementById('pp-url').value='';
+      document.getElementById('pp-year').value='';
+      loadPastPapers();
+    } else { showStatus('pp-add-status', false, '❌ ' + (d.error||'Failed')); }
+  } catch(e){ showStatus('pp-add-status', false, '❌ Network error'); }
+}
+
+async function deletePastPaper(id){
+  if(!confirm('Remove this past paper?')) return;
+  try {
+    const r = await jDelete(`/api/admin/past-papers/${id}`);
+    const d = await r.json();
+    if(d.ok) loadPastPapers();
+  } catch(e){}
+}
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Load on page load
+window.addEventListener('DOMContentLoaded', () => {
+  loadPastPapers();
+  loadAdminAccounts();
+});
+</script>
+</body>
+</html>

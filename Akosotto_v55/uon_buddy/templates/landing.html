@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Akosotto — Your UON Study Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#080d14;color:#e2e8f0;
+  min-height:100vh;display:flex;flex-direction:column;
+  overflow-x:hidden;position:relative;
+}
+
+/* ── ORBS ─────────────────────────────────── */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:rgba(241,143,1,.07);top:-150px;left:-100px;animation:fo1 11s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:rgba(99,102,241,.06);bottom:-100px;right:-80px;animation:fo2 13s ease-in-out infinite}
+.orb3{width:350px;height:350px;background:rgba(236,72,153,.04);top:40%;left:55%;animation:fo3 15s ease-in-out infinite}
+@keyframes fo1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes fo2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+@keyframes fo3{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-25px)}}
+
+/* ── HEADER ───────────────────────────────── */
+header{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 40px;
+  background:rgba(8,13,20,.7);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  flex-shrink:0;
+}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{
+  width:40px;height:40px;flex-shrink:0;
+  background:linear-gradient(145deg,#f18f01,#c97000);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(241,143,1,.35);
+}
+.logo-name{font-size:1.2rem;font-weight:800;color:#f0f4f8;letter-spacing:-.02em}
+.logo-sub{font-size:.68rem;color:#475569;font-weight:500;margin-top:1px}
+.header-links{display:flex;align-items:center;gap:10px}
+.h-btn{
+  padding:8px 18px;border-radius:10px;font-size:.82rem;font-weight:600;
+  font-family:inherit;cursor:pointer;border:none;text-decoration:none;
+  transition:all .2s;display:inline-flex;align-items:center;gap:6px;
+}
+.h-btn.ghost{
+  background:rgba(255,255,255,.05);color:#94a3b8;
+  border:1px solid rgba(255,255,255,.08);
+}
+.h-btn.ghost:hover{background:rgba(255,255,255,.09);color:#e2e8f0}
+.h-btn.primary{
+  background:linear-gradient(135deg,#f18f01,#d47e00);color:#fff;
+  box-shadow:0 4px 16px rgba(241,143,1,.28);
+}
+.h-btn.primary:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── HERO ─────────────────────────────────── */
+.hero{
+  position:relative;z-index:1;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:80px 24px 60px;text-align:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(241,143,1,.1);border:1px solid rgba(241,143,1,.22);
+  border-radius:20px;padding:5px 16px;font-size:.72rem;font-weight:600;
+  color:#f18f01;margin-bottom:32px;letter-spacing:.03em;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:#f18f01;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4rem);font-weight:900;color:#f0f4f8;
+  line-height:1.1;letter-spacing:-.035em;margin-bottom:20px;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,#f18f01 0%,#fbbf24 50%,#f59e0b 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:#64748b;max-width:540px;line-height:1.75;
+  margin-bottom:56px;animation:fadeUp .6s .2s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ────────────────────────────────── */
+.cards{
+  display:flex;gap:20px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:64px;animation:fadeUp .6s .3s ease both;
+}
+.card{
+  width:300px;
+  background:rgba(13,19,32,.9);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.07);border-radius:24px;
+  padding:32px 28px;text-align:left;
+  box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:24px;
+  background:radial-gradient(circle at 0% 0%,rgba(241,143,1,.04),transparent 60%);
+  pointer-events:none;
+}
+.card.featured::before{background:radial-gradient(circle at 0% 0%,rgba(99,102,241,.06),transparent 60%)}
+.card:hover{transform:translateY(-6px);border-color:rgba(241,143,1,.2);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(241,143,1,.08)}
+.card.featured:hover{border-color:rgba(99,102,241,.25);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(99,102,241,.1)}
+.card-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:rgba(241,143,1,.12);border:1px solid rgba(241,143,1,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  margin-bottom:20px;box-shadow:0 4px 12px rgba(241,143,1,.15);
+}
+.card.featured .card-icon{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.22);box-shadow:0 4px 12px rgba(99,102,241,.15)}
+.card h3{font-size:1.05rem;font-weight:800;color:#f0f4f8;margin-bottom:6px;letter-spacing:-.015em}
+.card .card-desc{font-size:.8rem;color:#475569;line-height:1.6;margin-bottom:18px}
+.feat-list{list-style:none;margin-bottom:22px}
+.feat-list li{
+  font-size:.78rem;color:#64748b;padding:5px 0;
+  display:flex;align-items:flex-start;gap:8px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.feat-list li:last-child{border-bottom:none}
+.feat-list li::before{content:'→';color:#f18f01;flex-shrink:0;font-weight:700;font-size:.7rem;margin-top:1px}
+.card.featured .feat-list li::before{color:#818cf8}
+.card-locked{font-size:.7rem;color:#334155;font-style:italic;margin-bottom:18px;line-height:1.5}
+.cta-btn{
+  display:block;width:100%;padding:12px;border-radius:12px;
+  font-size:.88rem;font-weight:700;font-family:inherit;
+  text-align:center;text-decoration:none;border:none;cursor:pointer;
+  transition:all .2s;
+}
+.cta-btn.orange{
+  background:linear-gradient(135deg,#f18f01,#d47e00);color:#fff;
+  box-shadow:0 6px 20px rgba(241,143,1,.3),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.cta-btn.orange:hover{opacity:.88;transform:translateY(-1px)}
+.cta-btn.indigo{
+  background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;
+  box-shadow:0 6px 20px rgba(99,102,241,.3),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.cta-btn.indigo:hover{opacity:.88;transform:translateY(-1px)}
+.cta-btn.ghost{
+  background:rgba(255,255,255,.05);color:#64748b;
+  border:1px solid rgba(255,255,255,.08);margin-top:8px;
+}
+.cta-btn.ghost:hover{background:rgba(255,255,255,.09);color:#94a3b8}
+
+/* ── FEATURE PILLS ────────────────────────── */
+.pills{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:16px;animation:fadeUp .6s .4s ease both;
+}
+.pill{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:7px 16px;font-size:.78rem;color:#64748b;
+  transition:all .2s;
+}
+.pill:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:#94a3b8}
+.pill-icon{font-size:.85rem}
+
+/* ── FOOTER ───────────────────────────────── */
+footer{
+  position:relative;z-index:1;text-align:center;
+  padding:20px 24px;font-size:.73rem;color:#1e293b;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+footer a{color:#334155;text-decoration:none}
+footer a:hover{color:#475569}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <rect x="14" y="18" width="36" height="28" rx="7" fill="#fff" opacity=".96"/>
+        <circle cx="24" cy="30" r="5" fill="#f18f01"/>
+        <circle cx="40" cy="30" r="5" fill="#f18f01"/>
+        <circle cx="25.5" cy="28.5" r="2" fill="#fff"/>
+        <circle cx="41.5" cy="28.5" r="2" fill="#fff"/>
+        <rect x="21" y="39" width="22" height="3.5" rx="1.75" fill="#f18f01" opacity=".65"/>
+        <line x1="32" y1="18" x2="32" y2="10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="8" r="3.5" fill="#fff"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">Akosotto</div>
+      <div class="logo-sub">AI Study Buddy · University of Northampton</div>
+    </div>
+  </div>
+  <div class="header-links">
+    <a class="h-btn ghost" href="/guest">Guest Mode</a>
+    <a class="h-btn ghost" href="/login">Sign In</a>
+    <a class="h-btn primary" href="/register">Get Started →</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    CSY2088 Group Project · University of Northampton 2025–26
+  </div>
+
+  <h1>Your UON study buddy,<br><span class="grad">powered by AI</span></h1>
+  <p class="hero-sub">Deadlines, timetables, module info, quizzes, and campus help — all in one place. Smarter than a search engine. Friendlier than a lecturer at 9am.</p>
+
+  <!-- CTA Cards -->
+  <div class="cards">
+
+    <!-- Guest card -->
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h3>Continue as Guest</h3>
+      <p class="card-desc">Zero sign-up. Complete privacy. No data stored.</p>
+      <ul class="feat-list">
+        <li>Module info &amp; deadlines</li>
+        <li>General timetable</li>
+        <li>Quiz (no history saved)</li>
+        <li>FAQs &amp; campus services</li>
+      </ul>
+      <p class="card-locked">🔒 No timetable upload, reminders or progress tracking</p>
+      <a class="cta-btn ghost" href="/guest">Continue as Guest</a>
+    </div>
+
+    <!-- Login card (featured) -->
+    <div class="card featured">
+      <div class="card-icon">🎓</div>
+      <h3>Full Student Access</h3>
+      <p class="card-desc">Your personalised, full-featured experience.</p>
+      <ul class="feat-list">
+        <li>Upload your .ics timetable from NILE</li>
+        <li>Deadline reminders by email (4, 2, 1 day)</li>
+        <li>Quiz history &amp; XP progress tracking</li>
+        <li>Course-aware personalised answers</li>
+        <li>Document upload &amp; AI summarisation</li>
+      </ul>
+      <a class="cta-btn indigo" href="/login">Sign In →</a>
+      <a class="cta-btn ghost" href="/register">Create Account — it's free</a>
+    </div>
+
+  </div>
+
+  <!-- Feature pills -->
+  <div class="pills">
+    <div class="pill"><span class="pill-icon">🤖</span>AI-powered responses</div>
+    <div class="pill"><span class="pill-icon">🔒</span>GDPR compliant</div>
+    <div class="pill"><span class="pill-icon">💙</span>Mood-aware support</div>
+    <div class="pill"><span class="pill-icon">🎮</span>Quizzes &amp; XP system</div>
+    <div class="pill"><span class="pill-icon">📶</span>No UON system access needed</div>
+    <div class="pill"><span class="pill-icon">🌙</span>Dark &amp; light mode</div>
+  </div>
+</div>
+
+<footer>
+  Built with 💛 by Alan Biju · Jamshad Ali Thanduparakkal Karappurath · Mohammed Badru Zhaman · Muhammad Huzaifa Shafique
+  &nbsp;|&nbsp; CSY2088 Group Project &nbsp;|&nbsp; University of Northampton 2025–26
+  &nbsp;|&nbsp; <a href="/admin">Admin</a>
+</footer>
+</body>
+</html>

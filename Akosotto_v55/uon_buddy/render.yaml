@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: akosotto
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python seed_data.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    disk:
+      name: akosotto-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false        # you'll set this manually in Render dashboard
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: DATABASE_PATH
+        value: /data/uon_buddy.db
